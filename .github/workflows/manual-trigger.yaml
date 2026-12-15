@@ -1,0 +1,25 @@
+name: Manual Deploy - Workflow dispatch
+on:
+    workflow_dispatch:
+        inputs:
+            environment:
+                description: Target Environment
+                type: choice
+                options: [dev, staging, prod]
+                default: dev
+            version:
+                description: version to deploy
+                required: true
+                type: string
+            dry_run:
+                description: Dry run only
+                type: boolean
+                default: true
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - run: |
+                echo "Env: ${{ inputs.environment }}"
+                echo "Version: ${{ inputs.version }}"
+                echo "Dry run: ${{ inputs.dry_run }}"
